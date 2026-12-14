@@ -1,0 +1,14 @@
+name = "planejamento-ics"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-12-14"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "catalogo-ics"
+database_id = "da62eeb5-8a55-4d27-ab5c-a051e2b1dd24"
