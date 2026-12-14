@@ -1,99 +1,208 @@
-src/estilo.css
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Catálogo interno de fornecedores do Instituto Curitiba de Saúde.">
-<title>Catálogo de Fornecedores | ICS</title>
-<link rel="stylesheet" href="/estilo.css">
-<script defer src="/catalogo.js"></script>
-</head>
-<body>
-<header>
-  <div class="shell brand">
-    <div class="brand-copy">
-      <strong>Instituto Curitiba de Saúde</strong>
-      <span>Planejamento de Aquisição e Contratação</span>
-    </div>
-    <span class="mark" aria-hidden="true">ICS</span>
-  </div>
-</header>
-<main class="shell">
-<section class="hero">
-<div class="hero-copy"><h1>Catálogo de fornecedores</h1><p class="hero-message"><strong>O ICS sente o resultado do trabalho que quase ninguém vê.</strong><em>Planejamento de Aquisição e Contratação</em></p></div>
-<button class="primary" id="add">＋ Novo fornecedor</button>
-</section>
-<div class="search">
-<label class="sr" for="query">Buscar fornecedores</label>
-<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-<input type="search" id="query" placeholder="Busque por fornecedor, produto ou categoria">
-</div>
-<div class="directory">
-<section aria-labelledby="filterTitle" class="filters">
-<div class="filter-heading"><h2 id="filterTitle">Categorias</h2></div>
-<div id="categories" role="group" aria-label="Filtrar por categoria" class="categories"></div>
-<button id="rename" disabled>Renomear categoria</button>
-</section>
-<section class="results" aria-labelledby="resultsTitle">
-<div class="resultsHead"><h2 id="resultsTitle">Fornecedores cadastrados</h2><span id="count" role="status"></span></div>
-<p class="sgp-note">Todos os fornecedores do catálogo têm cadastro no SGP.</p>
-<p id="feedback" role="status"></p>
-<div id="cards" class="cards"></div>
-</section>
-</div>
-</main>
-<footer class="site-footer">
-<div class="shell footer-inner">
-<div class="brand-copy"><strong>Planejamento de Aquisição e Contratação</strong><span>Instituto Curitiba de Saúde</span></div>
-<div class="footer-actions"><button type="button" id="suggest" disabled>Sugerir fornecedor</button><button type="button" id="outdated" disabled>Informar dados desatualizados</button></div>
-</div>
-</footer>
-<dialog id="supplierDetails" aria-labelledby="supplierDetailsTitle">
-<div class="dialogHead"><h2 id="supplierDetailsTitle">Detalhes do fornecedor</h2><button type="button" class="icon" id="closeDetails" aria-label="Fechar detalhes" autofocus>×</button></div>
-<div class="formBody details-panel">
-<div class="details-summary">
-<h3 id="detailsName"></h3>
-<div class="tags" id="detailsCategories"></div>
-<p id="detailsProducts"></p>
-</div>
-<dl id="detailsFields" class="details-fields"></dl>
-<p id="copyStatus" role="status"></p>
-</div>
-</dialog>
-<dialog id="outdatedEditor" aria-labelledby="outdatedTitle">
-<form id="outdatedForm">
-<div class="dialogHead"><h2 id="outdatedTitle">Informar dados desatualizados</h2></div>
-<div class="formBody"><label>Fornecedor<select id="outdatedSupplier" required></select></label></div>
-<div class="dialogFoot"><button type="button" id="outdatedCancel">Cancelar</button><button class="primary">Revisar cadastro</button></div>
-</form>
-</dialog>
-<dialog id="editor" aria-labelledby="editorTitle">
-<form id="form">
-<div class="dialogHead"><h2 id="editorTitle">Novo fornecedor</h2><button type="button" class="icon" id="close" aria-label="Fechar">×</button></div>
-<div class="formBody">
-<label>Nome da empresa <span>*</span><input name="name" required maxlength="150"></label>
-<fieldset><legend>Categorias <span>*</span></legend><div id="formCategories" class="checks"></div><label>Categoria adicional<input name="extra" maxlength="80" placeholder="Ex. Limpeza e higiene"></label></fieldset>
-<label>Produtos ou serviços<input name="products" maxlength="400" placeholder="Ex. Colírios, soros e medicamentos hospitalares"></label>
-<div class="pair"><label>CNPJ<input name="cnpj" maxlength="30"></label><label>Cidade/UF<input name="city" maxlength="100" placeholder="Ex. Curitiba/PR"></label></div>
-<div class="pair"><label>Contato comercial<input name="contact" maxlength="120"></label><label>WhatsApp<input type="tel" name="phone" maxlength="30" placeholder="(41) 99999-9999"></label></div>
-<label>E-mail comercial<input type="email" name="email" maxlength="200"></label>
-<label>Observações<textarea name="notes" rows="3" maxlength="1500" placeholder="Ex. Responde rápido, entrega no prazo e fornece a documentação solicitada."></textarea></label>
-<p id="formStatus" role="alert"></p>
-</div>
-<div class="dialogFoot"><button type="button" class="danger" id="remove" hidden>Excluir</button><button type="button" id="cancel">Cancelar</button><button class="primary" id="save">Salvar fornecedor</button></div>
-</form>
-</dialog>
-<dialog id="categoryEditor" aria-labelledby="categoryTitle">
-<form id="categoryForm">
-<div class="dialogHead"><h2 id="categoryTitle">Renomear categoria</h2></div>
-<div class="formBody">
-<label>Categoria atual<select id="categoryCurrent" required></select></label>
-<label>Novo nome<input id="categoryName" required maxlength="80"></label>
-<p id="categoryStatus" role="alert"></p>
-</div>
-<div class="dialogFoot"><button type="button" id="categoryCancel">Cancelar</button><button class="primary" id="categorySave">Salvar nome</button></div>
-</form>
-</dialog>
-</body>
-</html>
+:root {
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  color: #172e2b;
+  background: #f4f6f4;
+  --paper: #fff;
+  --ink: #172e2b;
+  --muted: #4c625a;
+  --accent: #205d4f;
+  --line: #d7e2dc;
+  --soft: #edf4ef;
+  --radius: 1rem;
+  --shadow: 0 3px 12px #193b2910;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h2 { font-size: 1.15rem; letter-spacing: -.025em; }
+button, input, select, textarea { font: inherit; }
+button {
+  cursor: pointer;
+  min-height: 42px;
+  padding: .58rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  color: var(--ink);
+  background: var(--paper);
+  font-weight: 650;
+}
+button:hover { border-color: var(--accent); background: var(--soft); }
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid #337e69; outline-offset: 3px; }
+.shell { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 76px; }
+.mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: #20493e;
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 750;
+  letter-spacing: .035em;
+}
+.brand-copy { display: grid; gap: .05rem; }
+.brand-copy strong { line-height: 1.25; }
+.brand-copy span { font-size: .875rem; color: var(--muted); }
+.hero {
+  margin-top: 1.4rem;
+  padding: clamp(1rem, 3vw, 1.85rem) clamp(1.15rem, 4vw, 2.4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border-radius: calc(var(--radius) + .2rem);
+  background: linear-gradient(105deg, #153e35, #205549);
+  color: #fff;
+}
+.hero h1 {
+  margin: 0 0 .55rem;
+  font: 400 clamp(2.1rem, 5.5vw, 3.65rem)/1.04 Georgia, serif;
+  letter-spacing: -.055em;
+}
+.hero-message { color: #c4e6d3; }
+.hero-message em { display: block; margin-top: .15rem; font-size: .925rem; color: #d6e9df; }
+.primary { border-color: #204d41; background: #204d41; color: white; }
+.primary:hover { border-color: #173e33; background: #173e33; }
+.hero .primary { flex: none; white-space: nowrap; background: #f5edd8; border-color: #f5edd8; color: #1b4035; }
+.hero .primary:hover { background: #fff7e4; }
+.filters, .empty, .supplier {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.directory { display: grid; grid-template-columns: 15.25rem minmax(0, 1fr); gap: 1.4rem; align-items: start; margin: 0 0 2.5rem; }
+.filters { display: flex; flex-direction: column; box-shadow: var(--shadow); }
+.filter-heading { padding: .9rem 1rem; border-bottom: 1px solid var(--line); }
+.search { position: relative; margin: .95rem 0 1.1rem; color: var(--muted); }
+.search svg { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.search input { min-height: 56px; padding-left: 2.9rem; background: var(--paper); box-shadow: var(--shadow); }
+.categories { display: grid; gap: .18rem; padding: .45rem; }
+.checks { display: flex; flex-wrap: wrap; gap: .5rem; }
+.categories button { display: flex; justify-content: space-between; align-items: center; gap: .45rem; min-height: 42px; border-color: transparent; padding: .43rem .6rem; font-size: .9rem; text-align: left; overflow-wrap: anywhere; }
+.categories [aria-pressed=true] { background: #e5efe8; color: #17493b; border-color: #d2e4d7; }
+.category-count { min-width: 1.55rem; padding-inline: .25rem; border-radius: .3rem; background: #eff3ef; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.categories [aria-pressed=true] .category-count { background: #d5e7d9; color: #17493b; }
+#rename { align-self: stretch; margin: .2rem .6rem .65rem; min-height: 39px; font-size: .875rem; color: var(--accent); }
+.resultsHead { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; margin-bottom: .85rem; }
+.resultsHead span { font-size: .9rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.empty { grid-column: 1/-1; padding: 2.4rem 1.2rem; text-align: center; }
+.empty p { margin: .4rem auto 1rem; color: var(--muted); }
+.empty svg { color: var(--accent); background: var(--soft); border-radius: .75rem; padding: .65rem; margin-bottom: .55rem; }
+.supplier { display: flex; flex-direction: column; box-shadow: var(--shadow); overflow: hidden; overflow-wrap: anywhere; }
+.supplier-heading { padding: 1rem 1.1rem .9rem; background: #fcfdfc; border-bottom: 1px solid var(--line); }
+.supplier h3 { font-size: 1.22rem; line-height: 1.2; letter-spacing: -.025em; }
+.tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
+.tags span { border-radius: .35rem; padding: .13rem .5rem; background: var(--soft); color: #245b4a; font-size: .875rem; }
+.supplier-products { padding: .85rem 1.1rem; }
+.supplier-products strong { font-size: .875rem; font-weight: 700; color: var(--muted); }
+.supplier-products p { white-space: pre-wrap; }
+.actions { margin-top: auto; display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; padding: .63rem 1.1rem; border-top: 1px solid var(--line); background: #f8faf8; }
+.actions a { color: var(--accent); font-weight: 650; text-underline-offset: .2em; }
+.actions button { margin-left: auto; }
+dialog {
+  width: min(620px, calc(100% - 2rem));
+  max-height: min(90vh, 90dvh);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 64px #102d2840;
+  color: inherit;
+}
+dialog::backdrop { background: #112b2a88; }
+dialog form { display: flex; flex-direction: column; max-height: min(90vh, 90dvh); }
+.dialogHead, .dialogFoot { padding: .9rem 1.25rem; display: flex; align-items: center; gap: .6rem; background: #f7faf8; }
+.dialogHead { justify-content: space-between; border-bottom: 1px solid var(--line); }
+.dialogFoot { justify-content: flex-end; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.formBody { min-height: 0; overflow: auto; padding: 1.2rem; display: grid; gap: .9rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+label, legend { font-size: .925rem; font-weight: 650; }
+label span, legend span, .danger, #formStatus, #categoryStatus { color: #a32934; }
+input, select, textarea { display: block; width: 100%; border: 1px solid #b5c9bf; border-radius: .55rem; padding: .63rem .75rem; color: inherit; background: #fff; }
+label input, label select, label textarea { margin-top: .25rem; }
+select {
+  appearance: none;
+  padding-right: 2.2rem;
+  background: linear-gradient(45deg, transparent 50%, #496257 50%) right 15px center/5px 5px no-repeat,
+    linear-gradient(135deg, #496257 50%, transparent 50%) right 10px center/5px 5px no-repeat, #fff;
+}
+fieldset { min-width: 0; border: 1px solid var(--line); border-radius: .55rem; margin: 0; padding: .65rem; }
+.checks { margin-bottom: .65rem; }
+.checks label { display: flex; gap: .35rem; align-items: center; font-weight: 500; }
+.checks input { width: auto; margin: 0; accent-color: var(--accent); }
+.icon { font-size: 1.35rem; padding: .1rem .65rem; }
+.danger { margin-right: auto; }
+#feedback:not(:empty) { margin: 0 0 .75rem; color: var(--muted); }
+#feedback:empty, #formStatus:empty, #categoryStatus:empty { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.site-footer { background: #eaf0eb; border-top: 1px solid var(--line); }
+.footer-inner { min-height: 95px; padding-block: .9rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
+.footer-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.footer-actions button { font-size: .875rem; color: var(--accent); }
+
+@media (max-width: 650px) {
+  .shell { width: calc(100% - 1.5rem); }
+  .brand { min-height: 66px; }
+  .hero { margin-top: .8rem; align-items: flex-start; flex-direction: column; gap: 1rem; }
+  .directory { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .categories { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .categories button { border-color: var(--line); min-height: 38px; }
+  #rename { align-self: flex-start; }
+  .pair { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .dialogFoot { padding-inline: .75rem; }
+}
+
+.brand > .brand-copy { border-left: 3px solid var(--accent); padding-left: .75rem; }
+.brand > .brand-copy strong { font: 700 clamp(1.1rem, 2.7vw, 1.55rem)/1.15 Georgia, serif; }
+.hero {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 30px, #ffffff0c 31px 32px, transparent 33px 70px) right center / 40% 100% no-repeat,
+    linear-gradient(105deg, #0c4928, #145638 72%, #0a4025);
+}
+.hero h1 { font-weight: 700; }
+.hero-message strong { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.15rem; }
+.hero-message em { margin-top: .35rem; font-style: normal; }
+.categories button { justify-content: flex-start; }
+.categories svg, .actions svg, .detail-row svg { flex: 0 0 auto; }
+.category-label { flex: 1; }
+.resultsHead { margin-bottom: .2rem; }
+.resultsHead h2, #supplierDetailsTitle, .details-summary h3 { font-family: Georgia, serif; font-size: clamp(1.28rem, 2.5vw, 1.65rem); }
+.sgp-note { margin-bottom: .9rem; color: var(--muted); font-style: italic; }
+.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.supplier-heading { border-bottom: 0; background: var(--paper); padding-bottom: .55rem; }
+.supplier h3 { font-family: Georgia, serif; font-size: 1.3rem; }
+.tags span { background: #e0efde; }
+.supplier-products { padding-top: .35rem; }
+.actions { display: grid; gap: .45rem; background: var(--paper); }
+.actions > *, .actions button { width: 100%; margin: 0; }
+.actions button, .actions a, .detail-row button { display: inline-flex; justify-content: center; align-items: center; gap: .42rem; }
+.actions a, .detail-row button, .actions .view-details { border: 1px solid #427a60; border-radius: .55rem; }
+.actions a { min-height: 42px; padding: .4rem .55rem; text-decoration: none; }
+.actions a:hover { background: var(--soft); }
+.card-contacts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.card-contacts a { flex: 1 0 auto; }
+#supplierDetails { max-height: min(90vh, 90dvh); }
+.details-panel { max-height: calc(min(90vh, 90dvh) - 4.15rem); }
+.details-summary p:not(:empty) { margin-top: .55rem; white-space: pre-wrap; }
+.detail-row { border-top: 1px solid var(--line); padding: .7rem 0; }
+.detail-row dt { font-weight: 700; }
+.detail-row dd { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .45rem .75rem; align-items: baseline; }
+.detail-row dd span { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.detail-row button { color: var(--accent); }
+#copyStatus { color: var(--accent); font-weight: 650; }
+#copyStatus:empty { display: none; }
+@media (max-width: 760px) {
+  .directory { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .categories { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .categories button { border-color: var(--line); }
+  #rename { align-self: flex-start; }
+}
+@media (max-width: 650px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
